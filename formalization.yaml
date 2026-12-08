@@ -1,0 +1,205 @@
+# formalization.yaml (v0.4), repo-root metadata.
+version: "v0.4"
+
+project:
+  name: "Manin's Conjecture 7.2: bilinear equations over the integers are undecidable"
+  description: >
+    A Lean 4 proof of Conjecture 7.2 of F. Manin, "Rational homotopy type and computability"
+    (Found. Comput. Math. 23 (2023)). For a Z-bilinear map B : Z^m x Z^n -> Z^p, the problem
+    Q-BLIN(B) asks whether a finite system of equations sum_{i,j} a_ij B(u_i, v_j) = c_q, with
+    integer coefficients a_ij and right-hand sides c_q in Z^p, has a solution in vectors u_i in Z^m
+    and v_j in Z^n. The theorem ManinKP.Manin72Unconditional.manin72 states that for every nonzero
+    B the set of solvable systems is not computable (Mathlib's ComputablePred). It depends only on
+    the axioms propext, Quot.sound and Classical.choice.
+    Outline of the proof. (1) A nonzero B is brought to a normal form by lattice and adjoint
+    arguments, and Q-BLIN(B) is shown to interpret systems of polynomial equations over the ring
+    of integers O_K of a number field K attached to B, so that it suffices to know that Hilbert's
+    tenth problem over O_K is undecidable. (2) Undecidability over Z is the
+    Davis-Putnam-Robinson-Matiyasevich theorem, taken from a port of C. Freer's Hilbert10
+    development. (3) Z is shown to be Diophantine in O_K for every number field K: totally real
+    fields and their quadratic extensions are handled by the Pell-equation method of Denef and
+    Denef-Lipshitz, with Siegel's theorem that totally positive elements are sums of four squares
+    (proved here from the Hasse-Minkowski theorem), and the general case is reduced by Poonen's
+    elliptic-curve criterion to rank stability: an elliptic curve over a number field whose rank is
+    positive and does not grow in a given quadratic extension. (4) Rank stability is proved
+    following Zywina's "Rank one elliptic curves and rank stability": 2-isogeny Selmer groups of
+    quadratic twists are computed by local conditions (Kummer and Cassels local duality, Hilbert
+    symbols and reciprocity, weak approximation, a dyadic analysis), and the twisting parameter is
+    chosen from prime elements of O_K in three-term arithmetic progression. The Mordell-Weil
+    theorem over number fields is included. (5) The required prime elements in progression are
+    supplied by a number-field case of the Green-Tao-Ziegler theorem on linear patterns of primes
+    in the form of W. Kai's "Linear patterns of prime elements in number fields", proved here for
+    the three-term pattern by the circle method: major arcs through a prime number theorem for
+    Hecke Groessencharacters with a Siegel-Walfisz type error term (analytic continuation,
+    functional equation, zero-free region and Siegel's lower bound for L(1, chi)), minor arcs
+    through Vaughan's identity and Type I / Type II sums over ideals. The Hecke L-function theory
+    builds on a vendored subset of PaperLib (google-deepmind/formal-papers) and on TauCeti.
+    The file Challenge.lean states the theorem with Mathlib imports only.
+  authors:
+    - "David Ganz"
+  responsible_maintainers:
+    - "David Ganz"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11U05", "03D35", "11R42", "11G05", "11N13"]
+
+sources:
+  - title: "Rational homotopy type and computability"
+    authors: ["Fedor Manin"]
+    id: "doi:10.1007/s10208-022-09582-8"
+    type: "paper"
+    location: "Found. Comput. Math. 23 (2023), no. 5, 1817-1849; arXiv:2007.10632; Conjecture 7.2"
+    relationship: "formalizes"
+    note: >
+      The formalized statement is Conjecture 7.2 of this paper (undecidability of Q-BLIN(B) for
+      every nonzero bilinear B). The paper states it as a conjecture; the proof is not from this
+      paper.
+    author_endorsement: "not-contacted"
+  - title: "Rank one elliptic curves and rank stability"
+    authors: ["David Zywina"]
+    id: "arXiv:2505.16960"
+    type: "paper"
+    relationship: "adapts"
+    note: "Rank stability in quadratic extensions via 2-isogeny Selmer groups of quadratic twists."
+    author_endorsement: "not-contacted"
+  - title: "Linear patterns of prime elements in number fields"
+    authors: ["Wataru Kai"]
+    id: "arXiv:2306.16983"
+    type: "paper"
+    relationship: "adapts"
+    note: >
+      Only the consequence needed here is proved (prime elements of O_K in three-term arithmetic
+      progression in the required boxes), by a direct circle-method argument, not by the
+      Gowers-norm machinery of the paper.
+    author_endorsement: "not-contacted"
+  - title: "Using elliptic curves of rank one towards the undecidability of Hilbert's tenth problem over rings of algebraic integers"
+    authors: ["Bjorn Poonen"]
+    id: "Algorithmic Number Theory (ANTS-V, Sydney, 2002), Lecture Notes in Comput. Sci. 2369, Springer, 2002, pp. 33-42"
+    type: "paper"
+    location: "Algorithmic Number Theory (Sydney, 2002), LNCS 2369, Springer, 33-42"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+  - title: "Rank stability makes rings of integers diophantine"
+    authors: ["Bjorn Poonen"]
+    id: "arXiv:2510.19553"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Hilbert's tenth problem via additive combinatorics"
+    authors: ["Peter Koymans", "Carlo Pagano"]
+    id: "arXiv:2412.01768"
+    type: "paper"
+    location: "J. Amer. Math. Soc. 40 (2027), no. 1, 195-234; doi:10.1090/jams/1081"
+    relationship: "background"
+    note: "First proof that Z is Diophantine in every ring of integers; the route here follows Zywina and Poonen."
+    author_endorsement: "not-contacted"
+  - title: "Darstellung total positiver Zahlen durch Quadrate"
+    authors: ["Carl Ludwig Siegel"]
+    id: "Math. Z. 11 (1921), 246-275"
+    type: "paper"
+    location: "Math. Z. 11 (1921), 246-275"
+    relationship: "adapts"
+    note: "Totally positive elements of a number field are sums of four squares; proved here from Hasse-Minkowski."
+    author_endorsement: "n/a"
+  - title: "Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen. Zweite Mitteilung"
+    authors: ["Erich Hecke"]
+    id: "Math. Z. 6 (1920), 11-51"
+    type: "paper"
+    location: "Math. Z. 6 (1920), 11-51"
+    relationship: "adapts"
+    note: "Groessencharacters, their L-functions, continuation and functional equation."
+    author_endorsement: "n/a"
+  - title: "Hilbert's tenth problem for quadratic rings; Diophantine sets over some rings of algebraic integers"
+    authors: ["Jan Denef", "Leonard Lipshitz"]
+    id: "Denef, Proc. Amer. Math. Soc. 48 (1975), 214-220; Denef and Lipshitz, J. London Math. Soc. (2) 18 (1978), 385-391"
+    type: "paper"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+  - title: "Arithmetic on curves of genus 1. VIII. On conjectures of Birch and Swinnerton-Dyer"
+    authors: ["J. W. S. Cassels"]
+    id: "J. reine angew. Math. 217 (1965), 180-199"
+    type: "paper"
+    relationship: "adapts"
+    note: "Local theory of 2-isogeny descent."
+    author_endorsement: "n/a"
+  - title: "Hilbert10 (Lean formalization of the DPRM theorem), v2.3.0"
+    authors: ["Cameron Freer"]
+    id: "https://github.com/cameronfreer/hilbert10"
+    type: "other"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >
+      Lean source adapted and vendored as Mathproof/ManinKPFreerPort (revision
+      082fc231a330aa44958d7f6ecf384c8971263d84); the original notices are retained.
+    author_endorsement: "not-contacted"
+  - title: "PaperLib (formal-papers)"
+    authors: ["The PaperLib contributors"]
+    id: "https://github.com/google-deepmind/formal-papers"
+    type: "other"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >
+      Lean source: 27 modules vendored under PaperLib/ from revision 73c76b4, with proof-only
+      changes for Lean v4.36.0 and the pinned Mathlib.
+    author_endorsement: "not-contacted"
+  - title: "Tau Ceti"
+    authors: ["TauCetiProject"]
+    id: "https://github.com/TauCetiProject/TauCeti"
+    type: "other"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: "Lean library dependency, pinned at d91980bdc255e6e50506be147ad9bcb88eb9fcc0."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/cameronfreer/hilbert10"
+    relationship: "adapts"
+  - id: "https://github.com/zinan-huang/Ripple"
+    relationship: "adapts"
+    note: "Integer encodings in Mathproof/ManinBilinearIntComputable.lean."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "other large language models; TO BE FILLED BY SUBMITTER"]
+      framework: "Claude Code and similar coding-agent harnesses"
+      prompting_notes: >
+        AI coding agents wrote the Lean source, working from the cited papers under human
+        direction: a human chose the target, the sources and the proof route, and the agents
+        planned the decomposition into lemmas, wrote and repaired the proofs, and ran the Lean
+        builds and the kernel checks.
+  notes: "TO BE FILLED BY SUBMITTER (models, cost, wall time)."
+
+status:
+  scope: "Manin's Conjecture 7.2 in full, for every nonzero bilinear map B, with no hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "ManinKP.Manin72Unconditional.manin72"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >
+    An instance of Q-BLIN(B) is encoded as a list of equations, each a list of terms
+    (coefficient, index of u, index of v) together with a list of integers for the right-hand
+    side; unknowns are indexed by all natural numbers and a system mentions finitely many of
+    them. Undecidable means not ComputablePred for Mathlib's standard encodings. Manin's paper
+    fixes the number r of unknown vectors per system; the encoded problem is the same decision
+    problem. The proof route differs from the sources as described in the notes of each source.
+
+review:
+  status: "agent-reviewed"
+  notes: >
+    The proof is checked by the Lean kernel and the export of the theorem's dependency closure by
+    the independent kernel con-ron. The statement in Challenge.lean and the proof were reviewed by
+    AI agents. No human has reviewed the Lean source line by line.

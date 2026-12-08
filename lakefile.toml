@@ -1,0 +1,30 @@
+name = "manin72"
+defaultTargets = ["Mathproof", "PaperLib", "Challenge", "Solution"]
+
+# Both revisions are exact commits. Mathlib is required directly (the Challenge imports only
+# Mathlib) and at the same commit that TauCeti's own manifest pins.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The proof of Manin's Conjecture 7.2.
+[[lean_lib]]
+name = "Mathproof"
+
+# Vendored subset of google-deepmind/formal-papers (Apache-2.0); see README.md.
+[[lean_lib]]
+name = "PaperLib"
+
+# Statement only (imports Mathlib only).
+[[lean_lib]]
+name = "Challenge"
+
+# The proved theorem, under the same name and type as in Challenge.
+[[lean_lib]]
+name = "Solution"
